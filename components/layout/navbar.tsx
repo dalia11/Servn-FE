@@ -13,7 +13,7 @@ export default function Navbar() {
                 Home
               </Link>
 
-              <Link href="/profile" className="hover:text-blue-600">
+              <Link href="/user/customer/profile" className="hover:text-blue-600">
                 Profile
               </Link>
 

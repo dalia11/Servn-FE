@@ -1,4 +1,4 @@
-import { Signup } from "@/services/actions/authActions";
+import { SignUp } from "@/services/actions/auth";
 
 export default function SignupPage() {
   return (
@@ -14,7 +14,7 @@ export default function SignupPage() {
       </p>
     </div>
 
-    <form action={Signup} className="space-y-5">
+    <form action={SignUp} className="space-y-5">
 
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">

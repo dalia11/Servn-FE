@@ -1,9 +1,19 @@
+"use client"
 import Image from "next/image";
 import Link from "next/link";
-//import React from "react";
+import LogoutButton from "../ui/logout-btn";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
-    return(
+
+  const pathname = usePathname();
+
+  const hiddenPaths = ["/auth/login", "/auth/signup"];
+    if (hiddenPaths.includes(pathname)) {
+    return null;
+  }
+
+  return (
         <header className="flex h-14 items-center justify-between border-b border-zinc-200 px-4 sm:px-6">
           <Link href="/dashboard" className=" flex items-center text-xl gap-3 font-semibold">
             <Image src="/next.svg" alt="" width={89} height={18} priority />
@@ -13,7 +23,7 @@ export default function Navbar() {
                 Home
               </Link>
 
-              <Link href="/profile" className="hover:text-blue-600">
+              <Link href="/user/customer/profile" className="hover:text-blue-600">
                 Profile
               </Link>
 
@@ -24,11 +34,8 @@ export default function Navbar() {
               <Link href="/contact" className="hover:text-blue-600">
                 Contact
               </Link>
-
-              <Link href="/auth/signup" className="hover:text-blue-600">
-                Signup
-              </Link>
               </nav>
+              <LogoutButton />
             </header>
-    )
+    );
 }

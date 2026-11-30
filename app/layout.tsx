@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={`${geistSans.variable} ${geistMono.variable} min-h-full`}>
         <div className="min-h-dvh bg-zinc-200 text-zinc-950">
-          <div className="mx-auto flex min-h-dvh w-full max-w-[1100px] flex-col border-x border-zinc-300 bg-white">
+          <div className="mx-auto flex min-h-dvh w-full max-w-[1200px] flex-col border-x border-zinc-300 bg-white">
                          <Navbar />
             <main className="flex-1 px-2 sm:px-6 ">
               {children}

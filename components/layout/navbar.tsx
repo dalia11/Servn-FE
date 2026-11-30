@@ -16,7 +16,7 @@ export default function Navbar() {
   return (
         <header className="flex h-14 items-center justify-between border-b border-zinc-200 px-4 sm:px-6">
           <Link href="/dashboard" className=" flex items-center text-xl gap-3 font-semibold">
-            <Image src="/next.svg" alt="" width={89} height={18} priority />
+            <Image src="/logoB.svg" alt="" width={100} height={100} priority />
           </Link>
               <nav className="gap-4 flex items-center text-sm font-medium">
               <Link href="/dashboard" className="hover:text-blue-600">

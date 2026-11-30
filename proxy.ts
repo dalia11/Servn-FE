@@ -1,9 +1,18 @@
+import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "./lib/auth";
 
-export default function proxy(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
+        const session = await auth.api.getSession({
+        headers: await headers()
+    })
+    if (!session && request.nextUrl.pathname.startsWith("/dashboard"))
+        return NextResponse.redirect(new URL("/auth/login", request.url));
     if(request.nextUrl.pathname.includes("/level1"))
         return NextResponse.redirect(new URL("/admin/profile", request.url));
+
     return NextResponse.next();
+    
 }
 //if cookies no user id and private route (dashboard) then redirect to login page
 //if cookies user id and public route (login, signup) then redirect to dashboard

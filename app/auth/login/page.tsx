@@ -1,4 +1,31 @@
+"use client";
+
+import { SignIn } from "@/services/actions/auth";
+import { useState } from "react";
+
 export default function LoginPage() {
+    const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const result = await SignIn(formData);  
+
+      if (result && !result.success) {
+        setError(result.message);
+      }
+    } catch {
+      setError("Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  }
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-10">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
@@ -13,7 +40,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form action="/api/auth/login" method="POST" className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5">
 
           {/* Email */}
           <div>
@@ -77,13 +104,18 @@ export default function LoginPage() {
               Forgot password?
             </a>
           </div>
-
+      {error && (
+        <p role="alert" className="text-red-500">
+          {error}
+        </p>
+      )}
           {/* Submit */}
           <button
+            disabled={loading}
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200"
           >
-            Sign In
+             {loading ? "Logging in..." : " Sign In"}
           </button>
 
         </form>

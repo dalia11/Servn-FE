@@ -175,16 +175,16 @@ export default function ContactPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-white py-12 px-6 text-center border-t">
-        <h2 className="text-2xl font-bold text-gray-800 mb-3">
+      <section className="bg-blue-950 py-12 px-6 text-center border-t text-white">
+        <h2 className="text-2xl font-bold mb-3">
           Ready to Make a Reservation?
         </h2>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-400 mb-6">
           Explore our available services and book your next appointment.
         </p>
         <Link
           href="/"
-          className="inline-block bg-blue-950 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-900 transition-colors"
+          className="inline-block bg-white px-8 py-3 rounded-lg font-semibold text-blue-950 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-100"
         >
           Explore Services
         </Link>

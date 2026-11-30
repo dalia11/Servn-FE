@@ -10,7 +10,7 @@ export default function ServiceItem({url, title, votes}: ServiceItemProps) {
     return(
         <div>
         <Link href={url}
-        className="group block h-full rounded-xl border border-gray-200 bg-white p-5 transition hover:border-blue-500 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        className="group block h-full rounded-xl border border-gray-200 bg-white p-5 font-semibold text-blue-950 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-md focus:outline-none">
            {title}
             <p className="mt-3 text-sm text-gray-500">
                   <span className="text-yellow-400 text-lg">★</span>

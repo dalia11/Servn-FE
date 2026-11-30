@@ -7,7 +7,8 @@ export default function LogoutButton() {
   return (
     <button 
     type="button"
-    onClick={() => SignOut()}>
+    onClick={() => SignOut()}
+    className="hover:text-blue-600 cursor-pointer">
       Logout
     </button>
   );

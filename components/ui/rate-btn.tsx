@@ -10,7 +10,8 @@ export default function RateButton({voteId, votes}: UpvoteButtonProp) {
     return(
         <button 
             type="button"
-            onClick={() => {RateService(voteId)}} >
+            onClick={() => {RateService(voteId)}} 
+            className="hover:text-blue-600 cursor-pointer">
               Upvote {votes}
         </button>
     )

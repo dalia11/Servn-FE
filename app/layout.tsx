@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="min-h-dvh bg-zinc-200 text-zinc-950">
           <div className="mx-auto flex min-h-dvh w-full max-w-[1100px] flex-col border-x border-zinc-300 bg-white">
                          <Navbar />
-            <main className="flex-1 px-4 py-4 sm:px-6 sm:py-8">
+            <main className="flex-1 px-2 sm:px-6 ">
               {children}
             </main>
             <Footer />
